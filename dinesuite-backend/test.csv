@@ -1,0 +1,306 @@
+pack_name,category,product_name,price,food_type,description,variant_name,variant_price,addon_group,addon_item,addon_price,min_allowed,max_allowed,required,shortCode,itemCode
+
+Bar Pack - Whisky,Scotch Whisky,Gold Label,750,LIQUOR,Scotch Whisky,30ML,750,,,,,,GL,1001
+Bar Pack - Whisky,Scotch Whisky,Gold Label,750,LIQUOR,Scotch Whisky,60ML,1250,,,,,,GL,1001
+
+Bar Pack - Whisky,Scotch Whisky,Glenfiddich 12 Years,700,LIQUOR,Single Malt 12 Years,30ML,700,,,,,,GF12,1002
+Bar Pack - Whisky,Scotch Whisky,Glenfiddich 12 Years,700,LIQUOR,Single Malt 12 Years,60ML,1145,,,,,,GF12,1002
+
+Bar Pack - Whisky,Scotch Whisky,Double Black Label,550,LIQUOR,Scotch Whisky,30ML,550,,,,,,DBL,1003
+Bar Pack - Whisky,Scotch Whisky,Double Black Label,550,LIQUOR,Scotch Whisky,60ML,980,,,,,,DBL,1003
+
+Bar Pack - Whisky,Scotch Whisky,Jack Daniels,550,LIQUOR,Tennessee Whisky,30ML,550,,,,,,JD,1004
+Bar Pack - Whisky,Scotch Whisky,Jack Daniels,550,LIQUOR,Tennessee Whisky,60ML,720,,,,,,JD,1004
+
+Bar Pack - Whisky,Scotch Whisky,Black Label,450,LIQUOR,Scotch Whisky,30ML,450,,,,,,BL,1005
+Bar Pack - Whisky,Scotch Whisky,Black Label,450,LIQUOR,Scotch Whisky,60ML,750,,,,,,BL,1005
+
+Bar Pack - Whisky,Scotch Whisky,Chivas Regal,450,LIQUOR,Scotch Whisky,30ML,450,,,,,,CR,1006
+Bar Pack - Whisky,Scotch Whisky,Chivas Regal,450,LIQUOR,Scotch Whisky,60ML,750,,,,,,CR,1006
+
+Bar Pack - Whisky,Scotch Whisky,100 Pipers 12 Years,360,LIQUOR,Scotch Whisky,30ML,360,,,,,,P12,1007
+Bar Pack - Whisky,Scotch Whisky,100 Pipers 12 Years,360,LIQUOR,Scotch Whisky,60ML,550,,,,,,P12,1007
+
+Bar Pack - Whisky,Premium Whisky,Blenders Pride,170,LIQUOR,Premium Whisky,30ML,170,,,,,,BP,1008
+Bar Pack - Whisky,Premium Whisky,Blenders Pride,170,LIQUOR,Premium Whisky,60ML,260,,,,,,BP,1008
+
+Bar Pack - Whisky,Premium Whisky,Signature,165,LIQUOR,Premium Whisky,30ML,165,,,,,,SIG,1009
+Bar Pack - Whisky,Premium Whisky,Signature,165,LIQUOR,Premium Whisky,60ML,240,,,,,,SIG,1009
+
+Bar Pack - Whisky,Regular Whisky,Royal Stag Regular,140,LIQUOR,Regular Whisky,30ML,140,,,,,,RSR,1010
+Bar Pack - Whisky,Regular Whisky,Royal Stag Regular,140,LIQUOR,Regular Whisky,60ML,210,,,,,,RSR,1010
+
+Bar Pack - Whisky,Regular Whisky,McDowells No 1,130,LIQUOR,Regular Whisky,30ML,130,,,,,,MD1,1011
+Bar Pack - Whisky,Regular Whisky,McDowells No 1,130,LIQUOR,Regular Whisky,60ML,180,,,,,,MD1,1011
+
+
+Bar Pack - Rum,Rum,Bacardi Limon,170,LIQUOR,White Rum,30ML,170,,,,,,BLM,1012
+Bar Pack - Rum,Rum,Bacardi Limon,170,LIQUOR,White Rum,60ML,270,,,,,,BLM,1012
+
+Bar Pack - Rum,Rum,Bacardi Regular,170,LIQUOR,White Rum,30ML,170,,,,,,BR,1013
+Bar Pack - Rum,Rum,Bacardi Regular,170,LIQUOR,White Rum,60ML,270,,,,,,BR,1013
+
+Bar Pack - Rum,Rum,Old Monk Legend,150,LIQUOR,Dark Rum,30ML,150,,,,,,OML,1014
+Bar Pack - Rum,Rum,Old Monk Legend,150,LIQUOR,Dark Rum,60ML,270,,,,,,OML,1014
+
+Bar Pack - Rum,Rum,Old Monk White,150,LIQUOR,White Rum,30ML,150,,,,,,OMW,1015
+Bar Pack - Rum,Rum,Old Monk White,150,LIQUOR,White Rum,60ML,190,,,,,,OMW,1015
+
+Bar Pack - Rum,Rum,Bacardi Black,130,LIQUOR,Dark Rum,30ML,130,,,,,,BB,1016
+Bar Pack - Rum,Rum,Bacardi Black,130,LIQUOR,Dark Rum,60ML,190,,,,,,BB,1016
+
+Bar Pack - Rum,Rum,Old Monk,120,LIQUOR,Dark Rum,30ML,120,,,,,,OM,1017
+Bar Pack - Rum,Rum,Old Monk,120,LIQUOR,Dark Rum,60ML,180,,,,,,OM,1017
+
+
+Bar Pack - Vodka,Vodka,Grey Goose,450,LIQUOR,Premium Vodka,30ML,450,,,,,,GG,1018
+Bar Pack - Vodka,Vodka,Grey Goose,450,LIQUOR,Premium Vodka,60ML,750,,,,,,GG,1018
+
+Bar Pack - Vodka,Vodka,Absolute Flavours,270,LIQUOR,Vodka Flavours,30ML,270,,,,,,AF,1019
+Bar Pack - Vodka,Vodka,Absolute Flavours,270,LIQUOR,Vodka Flavours,60ML,370,,,,,,AF,1019
+
+Bar Pack - Vodka,Vodka,Absolute Regular,250,LIQUOR,Vodka,30ML,250,,,,,,AR,1020
+Bar Pack - Vodka,Vodka,Absolute Regular,250,LIQUOR,Vodka,60ML,360,,,,,,AR,1020
+
+Bar Pack - Vodka,Vodka,Smirnoff Flavours,190,LIQUOR,Vodka Flavours,30ML,190,,,,,,SF,1021
+Bar Pack - Vodka,Vodka,Smirnoff Flavours,190,LIQUOR,Vodka Flavours,60ML,260,,,,,,SF,1021
+
+Bar Pack - Vodka,Vodka,Smirnoff Regular,180,LIQUOR,Vodka,30ML,180,,,,,,SR,1022
+Bar Pack - Vodka,Vodka,Smirnoff Regular,180,LIQUOR,Vodka,60ML,250,,,,,,SR,1022
+
+Bar Pack - Vodka,Vodka,Magic Moment Flavours,160,LIQUOR,Vodka Flavours,30ML,160,,,,,,MMF,1023
+Bar Pack - Vodka,Vodka,Magic Moment Flavours,160,LIQUOR,Vodka Flavours,60ML,220,,,,,,MMF,1023
+
+Bar Pack - Vodka,Vodka,Magic Moment Regular,150,LIQUOR,Vodka,30ML,150,,,,,,MMR,1024
+Bar Pack - Vodka,Vodka,Magic Moment Regular,150,LIQUOR,Vodka,60ML,220,,,,,,MMR,1024
+
+Bar Pack - Vodka,Vodka,Romanov,140,LIQUOR,Vodka,30ML,140,,,,,,RMV,1025
+Bar Pack - Vodka,Vodka,Romanov,140,LIQUOR,Vodka,60ML,170,,,,,,RMV,1025
+
+
+Bar Pack - Gin,Gin,Bombay Sapphire,300,LIQUOR,Gin,30ML,300,,,,,,BS,1026
+Bar Pack - Gin,Gin,Bombay Sapphire,300,LIQUOR,Gin,60ML,470,,,,,,BS,1026
+
+Bar Pack - Gin,Gin,Tamras,280,LIQUOR,Gin,30ML,280,,,,,,TM,1027
+Bar Pack - Gin,Gin,Tamras,280,LIQUOR,Gin,60ML,460,,,,,,TM,1027
+
+Bar Pack - Gin,Gin,Blue Riband,120,LIQUOR,Gin,30ML,120,,,,,,BRG,1028
+Bar Pack - Gin,Gin,Blue Riband,120,LIQUOR,Gin,60ML,180,,,,,,BRG,1028
+
+
+Bar Pack - Brandy,Brandy,Morpheus,150,LIQUOR,Brandy,30ML,150,,,,,,MPH,1029
+Bar Pack - Brandy,Brandy,Morpheus,150,LIQUOR,Brandy,60ML,250,,,,,,MPH,1029
+
+Bar Pack - Brandy,Brandy,Napoleon Green,140,LIQUOR,Brandy,30ML,140,,,,,,NG,1030
+Bar Pack - Brandy,Brandy,Napoleon Green,140,LIQUOR,Brandy,60ML,230,,,,,,NG,1030
+
+Bar Pack - Wine,Wine,Sula Harvest,950,LIQUOR,Wine 375ML,375ML,950,,,,,,SH,1031
+Bar Pack - Wine,Wine,Sula Harvest,950,LIQUOR,Wine Glass,120ML,390,,,,,,SH,1031
+
+Bar Pack - Wine,Wine,Sula Shiraz Red,800,LIQUOR,Red Wine 375ML,375ML,800,,,,,,SSR,1032
+Bar Pack - Wine,Wine,Sula Shiraz Red,800,LIQUOR,Red Wine Glass,120ML,380,,,,,,SSR,1032
+
+Bar Pack - Wine,Wine,Sula Chenin Blanc,750,LIQUOR,White Wine 375ML,375ML,750,,,,,,SCB,1033
+Bar Pack - Wine,Wine,Sula Chenin Blanc,750,LIQUOR,White Wine Glass,120ML,300,,,,,,SCB,1033
+
+Bar Pack - Wine,Wine,Sula Rose,750,LIQUOR,Rose Wine 375ML,375ML,750,,,,,,SR,1034
+Bar Pack - Wine,Wine,Sula Rose,750,LIQUOR,Rose Wine Glass,120ML,250,,,,,,SR,1034
+
+Bar Pack - Wine,Wine,Port Wine Red,350,LIQUOR,Port Wine 375ML,375ML,350,,,,,,PWR,1035
+Bar Pack - Wine,Wine,Port Wine Red,350,LIQUOR,Port Wine Glass,120ML,125,,,,,,PWR,1035
+
+
+Bar Pack - Beer,Strong Beer,Kingfisher Strong,250,LIQUOR,Strong Beer,330ML,250,,,,,,KFS,1036
+Bar Pack - Beer,Strong Beer,Kingfisher Strong,250,LIQUOR,Strong Beer,650ML,380,,,,,,KFS,1036
+
+Bar Pack - Beer,Strong Beer,Tuborg Strong,250,LIQUOR,Strong Beer,330ML,250,,,,,,TS,1037
+Bar Pack - Beer,Strong Beer,Tuborg Strong,250,LIQUOR,Strong Beer,650ML,390,,,,,,TS,1037
+
+Bar Pack - Beer,Strong Beer,Budweiser Magnum,275,LIQUOR,Strong Beer,330ML,275,,,,,,BM,1038
+Bar Pack - Beer,Strong Beer,Budweiser Magnum,275,LIQUOR,Strong Beer,650ML,410,,,,,,BM,1038
+
+Bar Pack - Beer,Mild Beer,Heineken,270,LIQUOR,Mild Beer,330ML,270,,,,,,HK,1039
+Bar Pack - Beer,Mild Beer,Heineken,270,LIQUOR,Mild Beer,650ML,410,,,,,,HK,1039
+
+Bar Pack - Beer,Mild Beer,Budweiser,240,LIQUOR,Mild Beer,330ML,240,,,,,,BW,1040
+Bar Pack - Beer,Mild Beer,Budweiser,240,LIQUOR,Mild Beer,650ML,400,,,,,,BW,1040
+
+
+Bar Pack - Shots,Super Shot,Tequila Camino,250,LIQUOR,30ML Shot,30ML,250,,,,,,TC,1041
+Bar Pack - Shots,Super Shot,Baileys Irish Cream,250,LIQUOR,30ML Shot,30ML,250,,,,,,BIC,1042
+Bar Pack - Shots,Super Shot,Jagermeister,250,LIQUOR,30ML Shot,30ML,250,,,,,,JGR,1043
+
+
+Bar Pack - Cocktails,Cocktails,Shangri La Special,510,LIQUOR,Cocktail,,,,,,,,SLS,1044
+Bar Pack - Cocktails,Cocktails,Long Island Ice Tea,490,LIQUOR,Cocktail,,,,,,,,LIIT,1045
+Bar Pack - Cocktails,Cocktails,Blue Lagoon,460,LIQUOR,Cocktail,,,,,,,,BLG,1046
+Bar Pack - Cocktails,Cocktails,Pina Colada,410,LIQUOR,Cocktail,,,,,,,,PC,1047
+Bar Pack - Cocktails,Cocktails,Rum Punch,410,LIQUOR,Cocktail,,,,,,,,RP,1048
+Bar Pack - Cocktails,Cocktails,Mojito,460,LIQUOR,Cocktail,,,,,,,,MJ,1049
+Bar Pack - Cocktails,Cocktails,Gimlet,460,LIQUOR,Cocktail,,,,,,,,GML,1050
+Bar Pack - Cocktails,Cocktails,Screw Driver,360,LIQUOR,Cocktail,,,,,,,,SD,1051
+Bar Pack - Cocktails,Cocktails,Chilli Cocktail,350,LIQUOR,Cocktail,,,,,,,,CC,1052
+
+
+Food Pack - Starters,Soup,Tomato Soup,150,VEG,Classic Soup,,,,,,,,TS,1053
+Food Pack - Starters,Soup,Palak Soup,150,VEG,Classic Soup,,,,,,,,PS,1054
+Food Pack - Starters,Soup,Cream of Mushroom,160,VEG,Classic Soup,,,,,,,,COM,1055
+Food Pack - Starters,Soup,Cream of Chicken,170,NON_VEG,Classic Soup,,,,,,,,COC,1056
+
+
+Food Pack - Starters,Veg Starter,Alu Tikka,240,VEG,Veg Starter,,,,,,,,AT,1057
+Food Pack - Starters,Veg Starter,Veg 65,260,VEG,Veg Starter,,,,,,,,V65,1058
+Food Pack - Starters,Veg Starter,Mushroom Tikka,260,VEG,Veg Starter,,,,,,,,MT,1059
+Food Pack - Starters,Veg Starter,Veg Silsila Kebab,285,VEG,Veg Starter,,,,,,,,VSK,1060
+Food Pack - Starters,Veg Starter,Paneer Tikka,285,VEG,Veg Starter,,,,,,,,PT,1061
+Food Pack - Starters,Veg Starter,Hara Bhara Kabab,285,VEG,Veg Starter,,,,,,,,HBK,1062
+Food Pack - Starters,Veg Starter,Paneer Reshmi Kabab,285,VEG,Veg Starter,,,,,,,,PRK,1063
+Food Pack - Starters,Veg Starter,Paneer Malai Kabab,290,VEG,Veg Starter,,,,,,,,PMK,1064
+Food Pack - Starters,Veg Starter,Paneer Shola Kabab,295,VEG,Veg Starter,,,,,,,,PSK,1065
+Food Pack - Starters,Veg Starter,Paneer Pahadi Kabab,290,VEG,Veg Starter,,,,,,,,PPK,1066
+Food Pack - Starters,Veg Starter,Paneer 65,285,VEG,Veg Starter,,,,,,,,P65,1067
+
+
+Food Pack - Starters,Non Veg Starter,Tandoori Chicken Half,330,NON_VEG,Non Veg Starter,,,,,,,,TCH,1068
+Food Pack - Starters,Non Veg Starter,Tandoori Hara Murg Half,340,NON_VEG,Non Veg Starter,,,,,,,,THM,1069
+Food Pack - Starters,Non Veg Starter,Chicken Afghani Half,340,NON_VEG,Non Veg Starter,,,,,,,,CAF,1070
+Food Pack - Starters,Non Veg Starter,Chicken 65,355,NON_VEG,Non Veg Starter,,,,,,,,C65,1071
+Food Pack - Starters,Non Veg Starter,Prawns Koliwada,425,NON_VEG,Non Veg Starter,,,,,,,,PK,1072
+Food Pack - Starters,Non Veg Starter,Prawns Garlic,425,NON_VEG,Non Veg Starter,,,,,,,,PG,1073
+Food Pack - Starters,Non Veg Starter,Prawns Rawa Tawa,425,NON_VEG,Non Veg Starter,,,,,,,,PRT,1074
+Food Pack - Starters,Non Veg Starter,Fish Fingers,425,NON_VEG,Non Veg Starter,,,,,,,,FF,1075
+Food Pack - Starters,Non Veg Starter,Surmai Rawa Tawa,525,NON_VEG,Non Veg Starter,,,,,,,,SRT,1076
+Food Pack - Starters,Non Veg Starter,Tandoori Chicken Full,525,NON_VEG,Non Veg Starter,,,,,,,,TCF,1077
+Food Pack - Starters,Non Veg Starter,Tandoori Hara Murg Full,540,NON_VEG,Non Veg Starter,,,,,,,,THF,1078
+Food Pack - Starters,Non Veg Starter,Chicken Afghani Full,540,NON_VEG,Non Veg Starter,,,,,,,,CAF2,1079
+Food Pack - Starters,Non Veg Starter,Pomfret Rawa Tawa,545,NON_VEG,Non Veg Starter,,,,,,,,PRW,1080
+Food Pack - Starters,Non Veg Starter,Tandoori Pomfret,565,NON_VEG,Non Veg Starter,,,,,,,,TP,1081
+
+
+Food Pack - Starters,Kabab,Chicken Tikka,370,NON_VEG,Kabab,,,,,,,,CT,1082
+Food Pack - Starters,Kabab,Chicken Chilmili,370,NON_VEG,Kabab,,,,,,,,CCM,1083
+Food Pack - Starters,Kabab,Chicken Malai,370,NON_VEG,Kabab,,,,,,,,CM,1084
+Food Pack - Starters,Kabab,Chicken Banjara,375,NON_VEG,Kabab,,,,,,,,CB,1085
+Food Pack - Starters,Kabab,Chicken Reshmi,375,NON_VEG,Kabab,,,,,,,,CRS,1086
+Food Pack - Starters,Kabab,Chicken Angara,380,NON_VEG,Kabab,,,,,,,,CA,1087
+Food Pack - Starters,Kabab,Chicken Shola,380,NON_VEG,Kabab,,,,,,,,CSH,1088
+Food Pack - Starters,Kabab,Chicken Pahadi,380,NON_VEG,Kabab,,,,,,,,CPH,1089
+Food Pack - Starters,Kabab,Chicken Lasuni,385,NON_VEG,Kabab,,,,,,,,CL,1090
+Food Pack - Starters,Kabab,Chicken Lahori,385,NON_VEG,Kabab,,,,,,,,CLH,1091
+Food Pack - Starters,Kabab,Prawns Tikka,425,NON_VEG,Kabab,,,,,,,,PTK,1092
+Food Pack - Starters,Kabab,Fish Tikka,440,NON_VEG,Kabab,,,,,,,,FT,1093
+Food Pack - Starters,Kabab,Chicken Tangadi,445,NON_VEG,Kabab,,,,,,,,CTG,1094
+
+
+Food Pack - Starters,Eggs,Boiled Egg,60,EGG,Egg Dish,,,,,,,,BE,1095
+Food Pack - Starters,Eggs,Half Fry,95,EGG,Egg Dish,,,,,,,,HF,1096
+Food Pack - Starters,Eggs,Omelet,125,EGG,Egg Dish,,,,,,,,OML,1097
+Food Pack - Starters,Eggs,Egg Pakoda,155,EGG,Egg Dish,,,,,,,,EP,1098
+Food Pack - Starters,Eggs,Egg Bhurji,175,EGG,Egg Dish,,,,,,,,EB,1099
+Food Pack - Starters,Eggs,Cheese Omelet,195,EGG,Egg Dish,,,,,,,,COML,1100
+
+
+Food Pack - Starters,Dal,Dal Fry,175,VEG,Dal,,,,,,,,DF,1101
+Food Pack - Starters,Dal,Dal Tadka,195,VEG,Dal,,,,,,,,DT,1102
+Food Pack - Starters,Dal,Dal Makhani,250,VEG,Dal,,,,,,,,DM,1103
+
+
+Food Pack - Veg Mains,Veg Main,Paneer Butter Masala,260,VEG,Veg Main,,,,,,,,PBM,1104
+Food Pack - Veg Mains,Veg Main,Paneer Tikka Masala,260,VEG,Veg Main,,,,,,,,PTM,1105
+Food Pack - Veg Mains,Veg Main,Kadai Paneer,255,VEG,Veg Main,,,,,,,,KP,1106
+Food Pack - Veg Mains,Veg Main,Paneer Handi,255,VEG,Veg Main,,,,,,,,PH,1107
+Food Pack - Veg Mains,Veg Main,Paneer Kolhapuri,265,VEG,Veg Main,,,,,,,,PKH,1108
+Food Pack - Veg Mains,Veg Main,Paneer Angara,265,VEG,Veg Main,,,,,,,,PA,1109
+Food Pack - Veg Mains,Veg Main,Mushroom Masala,240,VEG,Veg Main,,,,,,,,MM,1110
+Food Pack - Veg Mains,Veg Main,Veg Kolhapuri,240,VEG,Veg Main,,,,,,,,VK,1111
+Food Pack - Veg Mains,Veg Main,Veg Handi,235,VEG,Veg Main,,,,,,,,VH,1112
+Food Pack - Veg Mains,Veg Main,Malai Kofta,260,VEG,Veg Main,,,,,,,,MK,1113
+Food Pack - Veg Mains,Veg Main,Chana Masala,210,VEG,Veg Main,,,,,,,,CM,1114
+Food Pack - Veg Mains,Veg Main,Jeera Aloo,195,VEG,Veg Main,,,,,,,,JA,1115
+
+
+Food Pack - Non Veg Mains,Chicken Main,Chicken Butter Masala,0,NON_VEG,Chicken Main,Half,270,,,,,,,CBM,1116
+Food Pack - Non Veg Mains,Chicken Main,Chicken Butter Masala,0,NON_VEG,Chicken Main,Full,390,,,,,,,CBM,1116
+
+Food Pack - Non Veg Mains,Chicken Main,Chicken Tikka Masala,0,NON_VEG,Chicken Main,Half,275,,,,,,,CTM,1117
+Food Pack - Non Veg Mains,Chicken Main,Chicken Tikka Masala,0,NON_VEG,Chicken Main,Full,395,,,,,,,CTM,1117
+
+Food Pack - Non Veg Mains,Chicken Main,Chicken Kadai,0,NON_VEG,Chicken Main,Half,265,,,,,,,CKD,1118
+Food Pack - Non Veg Mains,Chicken Main,Chicken Kadai,0,NON_VEG,Chicken Main,Full,385,,,,,,,CKD,1118
+
+Food Pack - Non Veg Mains,Chicken Main,Chicken Handi,0,NON_VEG,Chicken Main,Half,265,,,,,,,CHD,1119
+Food Pack - Non Veg Mains,Chicken Main,Chicken Handi,0,NON_VEG,Chicken Main,Full,385,,,,,,,CHD,1119
+
+Food Pack - Non Veg Mains,Chicken Main,Chicken Kolhapuri,0,NON_VEG,Chicken Main,Half,275,,,,,,,CKH,1120
+Food Pack - Non Veg Mains,Chicken Main,Chicken Kolhapuri,0,NON_VEG,Chicken Main,Full,395,,,,,,,CKH,1120
+
+Food Pack - Non Veg Mains,Chicken Main,Chicken Angara,0,NON_VEG,Chicken Main,Half,275,,,,,,,CAG,1121
+Food Pack - Non Veg Mains,Chicken Main,Chicken Angara,0,NON_VEG,Chicken Main,Full,395,,,,,,,CAG,1121
+
+Food Pack - Non Veg Mains,Chicken Main,Chicken Masala,0,NON_VEG,Chicken Main,Half,260,,,,,,,CMH,1122
+Food Pack - Non Veg Mains,Chicken Main,Chicken Masala,0,NON_VEG,Chicken Main,Full,380,,,,,,,CMH,1122
+
+Food Pack - Non Veg Mains,Chicken Main,Chicken Curry,0,NON_VEG,Chicken Main,Half,250,,,,,,,CCY,1123
+Food Pack - Non Veg Mains,Chicken Main,Chicken Curry,0,NON_VEG,Chicken Main,Full,370,,,,,,,CCY,1123
+
+
+Food Pack - Non Veg Mains,Mutton Main,Mutton Masala,0,NON_VEG,Mutton Main,Half,330,,,,,,,MMT,1124
+Food Pack - Non Veg Mains,Mutton Main,Mutton Masala,0,NON_VEG,Mutton Main,Full,490,,,,,,,MMT,1124
+
+Food Pack - Non Veg Mains,Mutton Main,Mutton Curry,0,NON_VEG,Mutton Main,Half,320,,,,,,,MCY,1125
+Food Pack - Non Veg Mains,Mutton Main,Mutton Curry,0,NON_VEG,Mutton Main,Full,480,,,,,,,MCY,1125
+
+Food Pack - Non Veg Mains,Mutton Main,Mutton Kolhapuri,0,NON_VEG,Mutton Main,Half,340,,,,,,,MKH,1126
+Food Pack - Non Veg Mains,Mutton Main,Mutton Kolhapuri,0,NON_VEG,Mutton Main,Full,500,,,,,,,MKH,1126
+
+
+Food Pack - Non Veg Mains,Seafood Main,Prawns Masala,425,NON_VEG,Seafood Main,,,,,,,,PRM,1127
+Food Pack - Non Veg Mains,Seafood Main,Fish Curry,390,NON_VEG,Seafood Main,,,,,,,,FCY,1128
+Food Pack - Non Veg Mains,Seafood Main,Surmai Curry,490,NON_VEG,Seafood Main,,,,,,,,SCY,1129
+
+
+Food Pack - Rice & Biryani,Biryani,Veg Biryani,0,VEG,Biryani,Half,160,,,,,,,VB,1130
+Food Pack - Rice & Biryani,Biryani,Veg Biryani,0,VEG,Biryani,Full,260,,,,,,,VB,1130
+
+Food Pack - Rice & Biryani,Biryani,Paneer Biryani,0,VEG,Biryani,Half,180,,,,,,,PB,1131
+Food Pack - Rice & Biryani,Biryani,Paneer Biryani,0,VEG,Biryani,Full,290,,,,,,,PB,1131
+
+Food Pack - Rice & Biryani,Biryani,Chicken Biryani,0,NON_VEG,Biryani,Half,200,,,,,,,CB,1132
+Food Pack - Rice & Biryani,Biryani,Chicken Biryani,0,NON_VEG,Biryani,Full,320,,,,,,,CB,1132
+
+Food Pack - Rice & Biryani,Biryani,Mutton Biryani,0,NON_VEG,Biryani,Half,230,,,,,,,MB,1133
+Food Pack - Rice & Biryani,Biryani,Mutton Biryani,0,NON_VEG,Biryani,Full,350,,,,,,,MB,1133
+
+Food Pack - Rice & Biryani,Rice,Steam Rice,120,VEG,Rice,,,,,,,,SR,1134
+Food Pack - Rice & Biryani,Rice,Jeera Rice,140,VEG,Rice,,,,,,,,JR,1135
+Food Pack - Rice & Biryani,Rice,Plain Rice,110,VEG,Rice,,,,,,,,PR,1136
+
+
+Food Pack - Breads,Breads,Plain Roti,25,VEG,Bread,,,,,,,,PRO,1137
+Food Pack - Breads,Breads,Butter Roti,30,VEG,Bread,,,,,,,,BRO,1138
+Food Pack - Breads,Breads,Plain Naan,40,VEG,Bread,,,,,,,,PN,1139
+Food Pack - Breads,Breads,Butter Naan,50,VEG,Bread,,,,,,,,BN,1140
+Food Pack - Breads,Breads,Garlic Naan,60,VEG,Bread,,,,,,,,GN,1141
+Food Pack - Breads,Breads,Lachha Paratha,60,VEG,Bread,,,,,,,,LP,1142
+Food Pack - Breads,Breads,Butter Kulcha,60,VEG,Bread,,,,,,,,BK,1143
+Food Pack - Breads,Breads,Cheese Naan,90,VEG,Bread,,,,,,,,CN,1144
+
+
+Food Pack - Beverages,Soft Beverages,Water Bottle,30,VEG,Beverage,,,,,,,,WB,1145
+Food Pack - Beverages,Soft Beverages,Cold Drink 250ML,40,VEG,Beverage,,,,,,,,CD250,1146
+Food Pack - Beverages,Soft Beverages,Cold Drink 500ML,70,VEG,Beverage,,,,,,,,CD500,1147
+Food Pack - Beverages,Soft Beverages,Fresh Lime Soda,60,VEG,Beverage,,,,,,,,FLS,1148
+Food Pack - Beverages,Soft Beverages,Masala Soda,70,VEG,Beverage,,,,,,,,MSD,1149
+Food Pack - Beverages,Soft Beverages,Butter Milk,50,VEG,Beverage,,,,,,,,BMK,1150
+
+
+Food Pack - Desserts,Desserts,Gulab Jamun,120,VEG,Dessert,,,,,,,,GJ,1154
+Food Pack - Desserts,Desserts,Ice Cream Vanilla,130,VEG,Dessert,,,,,,,,ICV,1155
+Food Pack - Desserts,Desserts,Ice Cream Chocolate,140,VEG,Dessert,,,,,,,,ICC,1156
+
+
+Food Pack - Rice & Biryani,Biryani,Veg Biryani,0,VEG,Biryani,Half,160,Extras,Add Butter,20,0,2,false,VB,1130
+Food Pack - Rice & Biryani,Biryani,Veg Biryani,0,VEG,Biryani,Full,260,Extras,Add Butter,20,0,2,false,VB,1130
+Food Pack - Rice & Biryani,Biryani,Veg Biryani,0,VEG,Biryani,Half,160,Extras,Extra Schezwan Sauce,25,0,2,false,VB,1130
+Food Pack - Rice & Biryani,Biryani,Veg Biryani,0,VEG,Biryani,Full,260,Extras,Extra Schezwan Sauce,25,0,2,false,VB,1130
+

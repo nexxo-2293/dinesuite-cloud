@@ -1,0 +1,126 @@
+version: '3.8'
+
+services:
+  # -------------------------------------------------------
+  # PostgreSQL Database
+  # - Automatically installed and configured by Docker.
+  # - User, password, and DB name are set below.
+  # - Data is persisted in the 'postgres_data' volume.
+  # -------------------------------------------------------
+  postgres:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: synrova_admin
+      POSTGRES_PASSWORD: SecureP@ssw0rd2024!
+      POSTGRES_DB: synrova_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - synrova_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synrova_admin -d synrova_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # -------------------------------------------------------
+  # Backend (Express + Prisma)
+  # - Loads ALL env vars from dinesuite-backend/.env
+  # - DATABASE_URL is overridden here to use the internal
+  #   'postgres' Docker service name (not localhost).
+  # -------------------------------------------------------
+  backend:
+    build: ./dinesuite-backend
+    restart: always
+    env_file:
+      - ./dinesuite-backend/.env
+    environment:
+      # Override DATABASE_URL to use the internal Docker 'postgres' hostname.
+      # All other variables are loaded from dinesuite-backend/.env above.
+      - DATABASE_URL=postgresql://synrova_admin:SecureP@ssw0rd2024!@postgres:5432/synrova_db?schema=public
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - synrova_net
+
+  # -------------------------------------------------------
+  # Portal (Next.js Frontend)
+  # - NEXT_PUBLIC_* variables are baked in at BUILD TIME
+  #   via build args, so they cannot be changed at runtime.
+  # - The env_file is used for any runtime variables.
+  # -------------------------------------------------------
+  portal:
+    build:
+      context: ./dinesuite-portal
+      args:
+        # These NEXT_PUBLIC_ build args are read from dinesuite-portal/.env
+        # already. Explicitly passing them ensures they are set at image
+        # build time, which is required by Next.js standalone builds.
+        - NEXT_PUBLIC_API_URL=https://posbackend.dinesuite.com
+        - NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_SIWa5fbrGzKizC
+    restart: always
+    env_file:
+      - ./dinesuite-portal/.env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - synrova_net
+
+  # -------------------------------------------------------
+  # Cloudflare Zero Trust Tunnel
+  # - Exposes backend and portal to the public internet
+  #   securely without opening firewall ports.
+  # - Set CF_TUNNEL_TOKEN in the root .env file.
+  # -------------------------------------------------------
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: always
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=${CF_TUNNEL_TOKEN}
+    networks:
+      - synrova_net
+
+  # -------------------------------------------------------
+  # Website (Next.js Public Site)
+  # - Runs on port 3001 to avoid conflicts with portal
+  # -------------------------------------------------------
+  website:
+    build:
+      context: ./synrova-website
+      args:
+        # NEXT_PUBLIC_ vars must be baked in at build time for Next.js standalone
+        - NEXT_PUBLIC_SITE_URL=${SITE_URL}
+    restart: always
+    env_file:
+      - ./.env
+    environment:
+      # SMTP — passed from root .env at runtime (used by /api/enquiry route)
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - SMTP_FROM_EMAIL=${SMTP_FROM_EMAIL}
+      # Website-specific
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - SITE_URL=${SITE_URL}
+    ports:
+      - "3001:3001"
+    networks:
+      - synrova_net
+
+volumes:
+  postgres_data:
+    # Named volume — Docker manages this on the host.
+    # To back up: docker exec -t <container> pg_dump -U synrova_admin synrova_db -F c > backup.dump
+    # To restore: docker exec -i <container> pg_restore -U synrova_admin -d synrova_db -1 < backup.dump
+
+networks:
+  synrova_net:
+    driver: bridge

@@ -1,0 +1,32 @@
+# Ignore the desktop POS application entirely
+dinesuite-pos/
+
+# Ignore all environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Mac / OS generated files
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Other miscellaneous
+coverage/
+*.log
+.qwen/
+
+# Backend specifically
+dinesuite-backend/uploads/
+dinesuite-backend/public/releases/

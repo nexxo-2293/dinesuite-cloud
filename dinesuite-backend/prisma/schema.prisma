@@ -1,0 +1,592 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+// ==========================================
+// 0. SYNC ENUMS (NEW – USED EVERYWHERE)
+// ==========================================
+enum SyncSource {
+  CLOUD
+  POS
+}
+// ==========================================
+// 1. GLOBAL USER & LIBRARY
+// ==========================================
+enum UserRole {
+  SUPER_ADMIN
+  HOTEL_OWNER
+  AUDITOR
+  STAFF
+}
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  phoneNumber  String?
+  role         UserRole @default(HOTEL_OWNER)
+  isApproved Boolean @default(false)
+  isActive   Boolean @default(true)
+  requiresPasswordChange Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  hotelAccess HotelAccess[]
+  auditLogs   AuditLog[]
+}
+// Global Library (Managed by Dine Suite)
+model GlobalProduct {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  category    String
+  subCategory String?
+  imageUrl    String?
+  basePrice   Float    @default(0.0)
+  isVeg       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+model HotelAccess {
+  id             String   @id @default(uuid())
+  userId         String
+  hotelId        String
+  ownershipShare Float    @default(0.0)
+  role           String   @default("OWNER")
+  createdAt      DateTime @default(now())
+  permissions String[]
+  user  User  @relation(fields: [userId], references: [id])
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+  @@unique([userId, hotelId])
+}
+// ==========================================
+// 2. HOTEL CONFIGURATION 
+// ==========================================
+model Hotel {
+  id      String  @id @default(uuid())
+  name    String
+  address String
+  phone   String?
+  email   String?
+  logoUrl String?
+  website String?
+  gstNumber     String?
+  fssaiNumber   String?
+  licenseKey    String    @unique @default(uuid())
+  licenseExpiry DateTime?
+  hotelIdCode   String    @unique
+  masterPin     String
+  // Demo Hotel Fields
+  isDemo        Boolean   @default(false)
+  demoExpiresAt DateTime?
+  unallocatedPercentage Float     @default(0.0)
+  currency              String    @default("INR")
+  printHeader           String?
+  printFooter           String?
+  dayEndTime            String    @default("23:59")   // HH:mm – auto day-end close time
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  // SYNC
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  owners        HotelAccess[]
+  employees     Employee[]
+  areas         Area[]
+  discountRules DiscountRule[]
+  customers Customer[]
+  expenses  Expense[]
+  orders    Order[]
+  inventory InventoryItem[]
+  devices   Device[]
+  isLicenseActive      Boolean               @default(false)
+  subscriptionPayments SubscriptionPayment[]
+  auditLogs            AuditLog[]
+  MenuCategory         MenuCategory[]
+  MenuItem             MenuItem[]
+  Charge               Charge[]
+  Tax                  Tax[]
+  Payment              Payment[]
+  dayEndReports        DayEndReport[]
+}
+
+// ==========================================
+// 2.5 DAY END REPORTS
+// ==========================================
+model DayEndReport {
+  id           String   @id @default(uuid())
+  hotelId      String
+  date         DateTime // The business date of the report
+  pdfUrl       String?  // URL/Path to the stored PDF file
+  excelUrl     String?  // URL/Path to the stored Excel file
+  createdAt    DateTime @default(now())
+  
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+  @@unique([hotelId, date])
+  @@index([hotelId, date])
+}
+// ==========================================
+// 3. POS OPERATIONS (Staff & Shifts)
+// ==========================================
+enum EmployeeRole {
+  MANAGER
+  CASHIER
+  WAITER
+  CHEF
+}
+model Employee {
+  id      String @id @default(uuid())
+  hotelId String
+  name    String
+  pinCode String // HASHED (cloud authoritative)
+  pinHash String // BCRYPT HASH (portal auth)
+  role EmployeeRole
+  permissions String[] @default([])
+  // SYNC
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  createdAt      DateTime   @default(now())
+  deletedAt      DateTime?
+  updatedAt DateTime @updatedAt
+  hotel  Hotel       @relation(fields: [hotelId], references: [id])
+  shifts WorkShift[]
+  orders Order[]
+  @@index([hotelId])
+}
+model WorkShift {
+  id         String    @id @default(uuid())
+  employeeId String
+  startTime  DateTime  @default(now())
+  endTime    DateTime?
+  startCash  Float
+  endCash    Float?
+  systemCash Float?
+  employee Employee @relation(fields: [employeeId], references: [id])
+}
+// ==========================================
+// 4. MENU & INVENTORY
+// ==========================================
+enum FoodType {
+  VEG
+  NON_VEG
+  EGG
+  LIQUOR
+}
+model MenuCategory {
+  id      String @id @default(uuid())
+  hotelId String
+  name      String
+  parentId  String? // Supports subcategories
+  sortOrder Int     @default(0)
+  isActive Boolean @default(true)
+  // SYNC
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  hotel    Hotel          @relation(fields: [hotelId], references: [id])
+  parent   MenuCategory?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children MenuCategory[] @relation("CategoryTree")
+  items    MenuItem[]
+  @@unique([hotelId, parentId, name])
+  @@index([hotelId, deletedAt])
+}
+model MenuItem {
+  id         String @id @default(uuid())
+  hotelId    String
+  categoryId String
+  name        String
+  description String?
+  imageUrl    String?
+  foodType FoodType
+  basePrice   Float
+  isAvailable Boolean @default(true)
+  shortCode String?
+  itemCode  String?
+  // GLOBAL TAX BEHAVIOR
+  isTaxInclusive Boolean @default(false)
+  taxes MenuItemTax[]
+  // Sync
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  hotel        Hotel         @relation(fields: [hotelId], references: [id])
+  category     MenuCategory  @relation(fields: [categoryId], references: [id])
+  optionGroups OptionGroup[]
+  orderItems   OrderItem[]
+  @@index([hotelId, categoryId])
+  @@index([hotelId, isAvailable])
+  @@index([hotelId, deletedAt])
+}
+model OptionGroup {
+  id     String @id @default(uuid())
+  itemId String
+  name       String
+  isRequired Boolean @default(true)
+  sortOrder  Int     @default(0)
+  // How many options the customer must/can pick from this group
+  // Default: exactly 1 (radio behaviour)
+  minSelect Int @default(1)
+  maxSelect Int @default(1)
+  // Sync
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  item    MenuItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  options Option[]
+}
+model Option {
+  id            String @id @default(uuid())
+  optionGroupId String
+  name      String
+  price     Float
+  isDefault Boolean @default(false)
+  isActive  Boolean @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  optionGroup        OptionGroup         @relation(fields: [optionGroupId], references: [id], onDelete: Cascade)
+  nestedOptionGroups NestedOptionGroup[]
+  @@unique([optionGroupId, name])
+}
+model NestedOptionGroup {
+  id             String @id @default(uuid())
+  parentOptionId String
+  name String
+  // How many nested options the customer must/can pick from this nested group
+  minSelect Int @default(1)
+  maxSelect Int @default(1)
+  parentOption Option         @relation(fields: [parentOptionId], references: [id], onDelete: Cascade)
+  options      NestedOption[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model NestedOption {
+  id                  String @id @default(uuid())
+  nestedOptionGroupId String
+  name  String
+  price Float
+  nestedGroup NestedOptionGroup @relation(fields: [nestedOptionGroupId], references: [id], onDelete: Cascade)
+}
+model Charge {
+  id      String @id @default(uuid())
+  hotelId String
+  name      String
+  amount    Float
+  isPercent Boolean @default(false)
+  applyToOrder Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+}
+model InventoryItem {
+  id            String @id @default(uuid())
+  hotelId       String
+  name          String
+  unit          String
+  currentStock  Float  @default(0.0)
+  minStockLevel Float  @default(5.0)
+  costPrice     Float  @default(0.0)
+  // SYNC
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  deletedAt      DateTime?
+  updatedAt DateTime @updatedAt
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+}
+// ==========================================
+// 5. ORDERING & TRANSACTIONS
+// (ONE WAY SYNC: POS → CLOUD)
+// ==========================================
+model Area {
+  id      String @id @default(uuid())
+  hotelId String
+  name    String
+  // SYNC
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  tables Table[]
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+}
+model Tax {
+  id      String @id @default(uuid())
+  hotelId String
+  name    String // GST 5%, GST 18%, VAT 12%
+  taxType TaxType
+  cgstRate Float? // For GST
+  sgstRate Float?
+  vatRate  Float? // For Liquor
+  isActive Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  hotel       Hotel         @relation(fields: [hotelId], references: [id])
+  MenuItemTax MenuItemTax[]
+  @@index([hotelId])
+}
+model MenuItemTax {
+  id     String @id @default(uuid())
+  itemId String
+  taxId  String
+  item MenuItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  tax  Tax      @relation(fields: [taxId], references: [id])
+  @@unique([itemId, taxId])
+}
+model Table {
+  id       String @id @default(uuid())
+  areaId   String
+  name     String
+  capacity Int    @default(4)
+  // SYNC
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  area   Area    @relation(fields: [areaId], references: [id])
+  orders Order[]
+}
+enum OrderStatus {
+  PENDING
+  SERVED
+  COMPLETED
+  CANCELLED
+}
+model Order {
+  id         String  @id @default(uuid())
+  hotelId    String
+  employeeId String
+  tableId    String?
+  customerId String?
+  orderNumber Int
+  status      OrderStatus @default(PENDING)
+  type        String
+  subTotal      Float
+  taxTotal      Float
+  discountTotal Float @default(0.0)
+  grandTotal    Float
+  // Settlement fields (for synced POS orders)
+  billNo         String?
+  billDate       DateTime?
+  businessDate   DateTime?
+  billType       String?  // FULL, SPLIT, NORMAL
+  paymentMode    String?
+  paidAmount     Float?
+  waivedOff      Float?   @default(0.0)
+  cancellationReason String?
+  // Timer tracking
+  firstKotAt     DateTime?
+  completedAt    DateTime?
+  preparationTime Int?     // in seconds
+  // Split bill info
+  parentSessionId String?
+  splitIndex      Int?
+  splitCount      Int?      @default(1)
+  // Device tracking
+  deviceUuid String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  hotel    Hotel     @relation(fields: [hotelId], references: [id])
+  employee Employee  @relation(fields: [employeeId], references: [id])
+  table    Table?    @relation(fields: [tableId], references: [id])
+  customer Customer? @relation(fields: [customerId], references: [id])
+  items    OrderItem[]
+  payments Payment[]
+  kots     SettlementKot[]
+  @@unique([hotelId, orderNumber])
+  @@index([hotelId, createdAt])
+  @@index([hotelId, status])
+}
+model OrderItem {
+  id         String @id @default(uuid())
+  orderId    String
+  menuItemId String
+  quantity   Int
+  unitPrice  Float
+  taxAmount  Float
+  totalPrice Float
+  notes      String?
+  order    Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+  @@index([orderId])
+  @@index([menuItemId])
+}
+model Payment {
+  id             String   @id @default(uuid())
+  orderId        String
+  hotelId        String
+  amount         Float
+  method         String
+  transactionRef String?
+  createdAt      DateTime @default(now())
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+  @@index([hotelId, createdAt])
+}
+// ==========================================
+// SETTLEMENT KOTs (for synced POS orders)
+// ==========================================
+model SettlementKot {
+  id            String   @id @default(uuid())
+  orderId       String
+  sequenceNo    Int
+  startedAt     DateTime?
+  foodReadyAt   DateTime?
+  kitchenNote   String?
+  createdAt     DateTime @default(now())
+  order Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  items SettlementKotItem[]
+  @@index([orderId])
+}
+model SettlementKotItem {
+  id         String @id @default(uuid())
+  kotId      String
+  productId  String
+  name       String
+  qty        Int
+  price      Float
+  total      Float
+  addons     String?
+  note       String?
+  kot SettlementKot @relation(fields: [kotId], references: [id], onDelete: Cascade)
+  @@index([kotId])
+}
+// ==========================================
+// 6. CRM & EXPENSES
+// ==========================================
+model Customer {
+  id      String @id @default(uuid())
+  hotelId String
+  name        String
+  phone       String
+  email       String?
+  dob         DateTime?
+  anniversary DateTime?
+  type        String  @default("INDIVIDUAL")
+  companyName String?
+  gstin       String?
+  address     String?
+  creditLimit    Float @default(0.0)
+  currentBalance Float @default(0.0)
+  loyaltyPoints  Int   @default(0)
+  isBlocked Boolean @default(false)
+  notes     String?
+  // SYNC
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  deletedAt      DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  hotel  Hotel   @relation(fields: [hotelId], references: [id])
+  orders Order[]
+  @@unique([hotelId, phone])
+  @@index([hotelId])
+}
+model Expense {
+  id       String   @id @default(uuid())
+  hotelId  String
+  title    String
+  amount   Float
+  category String
+  paidBy   String?
+  date     DateTime @default(now())
+  // Additional fields for POS sync
+  description String?
+  paymentMode String?
+  billNumber  String?
+  notes       String?
+  createdBy   String?
+  // SYNC
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  deletedAt      DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+  @@index([hotelId, createdAt])
+  @@index([hotelId, deletedAt])
+}
+model AuditLog {
+  id        String   @id @default(uuid())
+  hotelId   String
+  userId    String
+  action    String
+  details   String
+  createdAt DateTime @default(now())
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+  user  User  @relation(fields: [userId], references: [id])
+}
+model Plan {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  price       Float
+  duration    Int
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+model SubscriptionPayment {
+  id                String   @id @default(uuid())
+  hotelId           String
+  amount            Float    // Base price, pre-tax
+  gstAmount         Float?   @default(0.0)
+  finalAmount       Float?   @default(0.0)
+  billingAddress    String?
+  gstNumber         String?
+  currency          String   @default("INR")
+  razorpayOrderId   String   @unique
+  razorpayPaymentId String?
+  status            String
+  planDuration      Int
+  createdAt         DateTime @default(now())
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+}
+model DiscountRule {
+  id      String @id @default(uuid())
+  hotelId String
+  name    String
+  code    String?
+  type    String
+  value   Float
+  applyTo String
+  minOrderValue Float? @default(0.0)
+  maxDiscount   Float?
+  isActive Boolean @default(true)
+  // SYNC
+  version        Int        @default(1)
+  lastModifiedBy SyncSource @default(CLOUD)
+  deletedAt      DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+}
+model Device {
+  id                String   @id
+  hotelId           String
+  deviceCode        String   @unique // ✅ ADD THIS
+  deviceType        String
+  deviceFingerprint String?
+  lastSeenAt        DateTime
+  isActive          Boolean
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  hotel Hotel @relation(fields: [hotelId], references: [id])
+}
+enum TaxType {
+  GST
+  VAT
+  NONE
+}
+model Otp {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  otp       String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
